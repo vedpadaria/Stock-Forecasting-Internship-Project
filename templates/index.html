@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Market Analytics Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container-fluid">
+        <span class="navbar-brand fw-bold">
+            📈 Stock Market Analytics
+        </span>
+        <span class="text-light small">
+            Data Analytics Internship Project
+        </span>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="fw-bold">Stock Price Forecasting Dashboard</h1>
+        <p class="lead">
+            Exploratory analysis and forecasting of stock market prices using
+            statistical and time-series models.
+        </p>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container mt-4">
+
+    <!-- MODEL SELECTION -->
+    <div class="card dashboard-card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">
+                <i class="bi bi-sliders"></i> Forecasting Configuration
+            </h5>
+
+            <form method="POST" class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <label class="form-label">Select Forecasting Model</label>
+                    <select name="model" class="form-select">
+                        <option value="ARIMA">ARIMA – Short-term trend analysis</option>
+                        <option value="SARIMA">SARIMA – Seasonal pattern analysis</option>
+                        <option value="PROPHET">Prophet – Trend & change-point detection</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 align-self-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-graph-up"></i> Run Forecast
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted">Forecast Horizon</h6>
+                    <h4>30 Days</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted">Models Used</h6>
+                    <h4>ARIMA / SARIMA / Prophet</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted">Project Type</h6>
+                    <h4>Academic Internship</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLOT SECTION -->
+    <div class="card dashboard-card mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">
+                <i class="bi bi-bar-chart-line"></i> Forecast Visualization
+            </h5>
+
+            {% if plot_div %}
+                {{ plot_div | safe }}
+            {% else %}
+                <p class="text-muted text-center">
+                    Run a forecasting model to view results.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer text-center">
+    <div class="container">
+        <small>
+            Developed by 7th Semester Students | Data Analytics Internship | 1 Month
+        </small>
+    </div>
+</footer>
+
+</body>
+</html>
